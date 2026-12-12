@@ -1,0 +1,962 @@
+---
+title: "Que perfil de candidatura vence a eleição municipal em Minas Gerais?"
+subtitle: "Prefeitos e vereadores em 2024: evidências para orientar a estratégia de um partido em 2028"
+author: "Sâmara Roberta Lacerda Pacheco | Pedro Henrique Silva Xavier | Aroldo Carrara Barbosa | Alexandre Costa Silva"
+date: 2026-12-21
+date-format: "DD/MM/YYYY"
+lang: pt-BR
+number-sections: true
+toc: false
+bibliography: referencias.bib
+csl: abnt.csl
+link-citations: true
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 300
+    fig.align: center
+format:
+  pdf:
+    pdf-engine: xelatex
+    documentclass: scrartcl
+    papersize: a4
+    fontsize: 10.5pt
+    geometry:
+      - top=3cm
+      - bottom=2.8cm
+      - left=2.5cm
+      - right=2.5cm
+      - headheight=0.8cm
+      - headsep=0.7cm
+      - footskip=1.3cm
+    sansfont: Montserrat
+    sansfontoptions:
+      - Path=fontes/
+      - Extension=.ttf
+      - UprightFont=*-SemiBold
+      - BoldFont=*-Bold
+      - ItalicFont=*-SemiBoldItalic
+    fig-cap-location: top
+    tbl-cap-location: top
+    fig-pos: "!htbp"
+    tbl-pos: "!htbp"
+    include-in-header:
+      text: |
+        \usepackage{tikz}
+        \usetikzlibrary{calc}
+        \usepackage{lastpage}
+        \usepackage{caption}
+        \usepackage{needspace}
+        \usepackage{indentfirst}
+        \definecolor{azulprofundo}{HTML}{0B1F3A}
+        \definecolor{azulmedio}{HTML}{1F3B5C}
+        \definecolor{cinzaazulado}{HTML}{A7B1BE}
+        \definecolor{gelo}{HTML}{E6E9EF}
+        \definecolor{grafite}{HTML}{2B2F36}
+        \newfontfamily\montserratmedium[Path=fontes/, Extension=.ttf]{Montserrat-Medium}
+        % Calibri (Windows); em outro sistema, Carlito ou a fonte padrão do LaTeX
+        \IfFontExistsTF{Calibri}{\setmainfont{Calibri}}{%
+          \IfFontExistsTF{Carlito}{\setmainfont{Carlito}}{}}
+        \IfFontExistsTF{Consolas}{\setmonofont[Scale=0.85]{Consolas}}{}
+        \newcommand{\cliente}{Diretório estadual de um partido político em Minas Gerais}
+        \newcommand{\consultoria}{Grupo 3 Consultoria de Dados}
+
+        \KOMAoptions{fontsize=10.5pt}
+        \linespread{1.08}
+        \AtBeginDocument{\color{grafite}}
+        \setlength{\parindent}{1.25cm}
+        \setlength{\parskip}{0.25\baselineskip}
+
+        \setkomafont{disposition}{\sffamily\color{azulprofundo}}
+        \setkomafont{section}{\Large}
+        \setkomafont{subsection}{\large\color{azulmedio}}
+        \setkomafont{subsubsection}{\normalsize\color{azulmedio}}
+        \renewcommand*{\sectionformat}{\textcolor{azulmedio}{\thesection}\enskip}
+        \RedeclareSectionCommand[beforeskip=-1.6\baselineskip, afterskip=0.8\baselineskip]{section}
+        \makeatletter
+        \renewcommand{\sectionlinesformat}[4]{%
+          \Ifstr{#1}{section}
+            {\parbox[t]{\linewidth}{\raggedright\@hangfrom{\hskip #2#3}{#4}\par
+              \vspace{0.2ex}{\color{cinzaazulado}\rule{1.8cm}{1.6pt}}}}
+            {\@hangfrom{\hskip #2#3}{#4}}}
+        \makeatother
+        \setkomafont{sectionentry}{\sffamily\color{azulprofundo}}
+        \AtBeginDocument{\floatplacement{table}{!htbp}\floatplacement{figure}{!htbp}}
+        \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+        \renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+        \AtBeginDocument{\renewcommand{\contentsname}{Conteúdo}}
+
+        \DeclareCaptionFont{medio}{\color{azulmedio}}
+        \captionsetup{font=small, labelfont={bf,medio}, labelsep=endash,
+          justification=raggedright, singlelinecheck=false, skip=5pt}
+
+        \usepackage[headsepline=0.4pt, footsepline=0.4pt]{scrlayer-scrpage}
+        \setkomafont{headsepline}{\color{cinzaazulado}}
+        \setkomafont{footsepline}{\color{cinzaazulado}}
+        \setkomafont{pageheadfoot}{\normalfont}
+        \clearpairofpagestyles
+        \ihead{\footnotesize\sffamily\color{azulmedio}\consultoria}
+        \ohead{\footnotesize\sffamily\color{azulmedio}Perfis de candidatura a prefeito e a vereador \textperiodcentered{} MG 2024}
+        \ifoot{\footnotesize\color{grafite!75}Relatório final \textperiodcentered{} Introdução à Ciência de Dados \textperiodcentered{} IME/UFU \textperiodcentered{} 2026/2}
+        \ofoot{\footnotesize\color{grafite!75}Página \thepage{} de \pageref*{LastPage}}
+        \pagestyle{scrheadings}
+        \AtBeginDocument{\hypersetup{linkcolor=azulmedio, urlcolor=azulmedio,
+          citecolor=azulmedio, filecolor=azulmedio}}
+
+        \makeatletter
+        \renewcommand{\maketitle}{%
+          \begin{titlepage}\frenchspacing
+          \begin{tikzpicture}[remember picture, overlay]
+            \fill[azulprofundo] (current page.south west) rectangle (current page.north east);
+            \fill[gelo] (current page.south west) rectangle ($(current page.south east)+(0,4.6cm)$);
+            \fill[cinzaazulado] ($(current page.south west)+(0,4.6cm)$) rectangle ($(current page.south east)+(0,4.75cm)$);
+            \node[anchor=south west, inner sep=0pt, text width=15.5cm, align=left]
+              at ($(current page.south west)+(2.5cm,8.6cm)$) {%
+              \hyphenpenalty=10000\exhyphenpenalty=10000
+              {\montserratmedium\small\color{cinzaazulado}\addfontfeature{LetterSpace=22}RELATÓRIO FINAL DE CONSULTORIA\par}
+              \vspace{0.7cm}
+              {\sffamily\fontsize{27}{33}\selectfont\color{white}\@title\par}
+              \vspace{0.5cm}
+              {\large\color{gelo}\@subtitle\par}
+              \vspace{1.3cm}
+              {\small\color{cinzaazulado}CLIENTE\par}\vspace{0.1cm}
+              {\color{white}\cliente\par}
+              \vspace{0.5cm}
+              {\small\color{cinzaazulado}CONSULTORIA\par}\vspace{0.1cm}
+              {\color{white}\consultoria\par}
+              \vspace{0.5cm}
+              {\small\color{cinzaazulado}EQUIPE\par}\vspace{0.1cm}
+              {\color{white}\@author\par}};
+            \node[anchor=south west, inner sep=0pt, text width=12cm, align=left]
+              at ($(current page.south west)+(2.5cm,5.4cm)$)
+              {\scriptsize\color{white!60}Trabalho aplicado de Introdução à Ciência de Dados \textperiodcentered{} Curso de Ciência de Dados e Estatística\\
+               Instituto de Matemática e Estatística \textperiodcentered{} Universidade Federal de Uberlândia \textperiodcentered{} 2026/2 \textperiodcentered{} Prof. Dr. Matheus Bartolo Guerrero};
+            \node[anchor=west, inner sep=0pt]
+              at ($(current page.south west)+(2.5cm,2.3cm)$)
+              {\includegraphics[height=1.15cm]{marca/logo-ufu.png}};
+            \node[anchor=east, inner sep=0pt]
+              at ($(current page.south east)+(-2.5cm,2.3cm)$)
+              {\includegraphics[height=2.5cm]{marca/logo_ime.png}};
+          \end{tikzpicture}
+          \end{titlepage}}
+        \makeatother
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Pacotes -----------------------------------------------------------------
+necessarios <- c("tidyverse", "broom", "rsample", "yardstick", "performance",
+                 "patchwork", "ragg", "knitr", "kableExtra")
+faltando <- necessarios[!vapply(necessarios, \(p) nzchar(system.file(package = p)), logical(1))]
+if (length(faltando) > 0)
+  stop("Pacotes do R não instalados: ", paste(faltando, collapse = ", "),
+       ". Instale com: install.packages(c(", paste0('"', faltando, '"', collapse = ", "), "))")
+
+library(tidyverse)
+library(patchwork)
+library(knitr)
+library(kableExtra)
+
+# Dados -------------------------------------------------------------------
+# As bases processadas são geradas a partir dos arquivos brutos do TSE por
+# R/01-preparar-dados.R. Se elas não existirem, o script é executado aqui.
+arquivo_bases <- file.path("dados", "processados", "bases_modelagem.rds")
+if (!file.exists(arquivo_bases)) source(file.path("R", "01-preparar-dados.R"), encoding = "UTF-8")
+bases <- readRDS(arquivo_bases)
+
+# Modelagem dos dois cargos: cria `pref` e `ver` (e as bases `bp` e `bv`)
+source(file.path("R", "02-modelagem.R"), encoding = "UTF-8")
+
+# Formatação no padrão brasileiro -----------------------------------------
+f   <- function(x, d = 2) sub("^-", "−", formatC(x, format = "f", digits = d,
+                                                big.mark = ".", decimal.mark = ","))
+fi  <- function(x) formatC(x, format = "d", big.mark = ".")
+pc  <- function(x, d = 0) paste0(f(100 * x, d), "%")
+ic  <- function(a, b, d = 2) paste0("[", f(a, d), "; ", f(b, d), "]")
+reais <- function(x) paste0("R$ ", formatC(x, format = "f", digits = 0, big.mark = ".", decimal.mark = ","))
+co  <- function(tab, termo, col = "estimate") tab[[col]][tab$term == termo]
+sig <- function(tab, termo, ref = 0) co(tab, termo, "conf.low") > ref | co(tab, termo, "conf.high") < ref
+pv  <- function(b) 100 * (10^b - 1)         # coeficiente em log10 -> variação % nos votos
+
+rotulo <- function(t) {
+  t |>
+    str_replace("^\\(Intercept\\)$", "Intercepto") |>
+    str_replace("^log10_patrimonio$", "Patrimônio (log10; +1 = 10 vezes maior)") |>
+    str_replace("^idade$", "Idade (anos)") |>
+    str_replace("^reeleicaoSim$", "Busca a reeleição") |>
+    str_replace("^reeleicao$", "Reeleição") |>
+    str_replace("^n_concorrentes$", "Candidatos no município (k)") |>
+    str_replace("^I\\(100/n_concorrentes\\)$", "Parcela igualitária (100/k)") |>
+    str_replace("^concorrentes_100$", "Candidatos no município (centenas)") |>
+    str_replace("^log10\\(n_concorrentes\\)$", "Candidatos no município (log10 k)") |>
+    str_replace("^vagas$", "Vagas na câmara") |>
+    str_replace("^tam_lista$", "Candidatos da mesma lista") |>
+    str_replace("^escolaridade$", "Escolaridade") |>
+    str_replace("^genero$", "Gênero") |>
+    str_replace("^cor_raca$", "Cor/raça") |>
+    str_replace("^agremiacao$", "Agremiação") |>
+    str_replace("^escolaridade", "Escolaridade: ") |>
+    str_replace("^genero", "Gênero: ") |>
+    str_replace("^cor_raca", "Cor/raça: ") |>
+    str_replace("^agremiacao", "Agremiação: ")
+}
+ordem_termos <- c("reeleicaoSim", "agremiacaoFederação", "agremiacaoPartido isolado",
+                  "n_concorrentes", "I(100/n_concorrentes)", "concorrentes_100",
+                  "log10(n_concorrentes)", "vagas", "tam_lista", "log10_patrimonio",
+                  "generoFeminino", "idade")
+
+# Tabelas (kable em LaTeX) -------------------------------------------------
+fonte <- "elaborado pelo Grupo 3 a partir dos dados do TSE (eleições municipais de 2024, Minas Gerais)."
+juntar_nota <- function(tab) {
+  tab[1] <- tab |>
+    sub(pattern = "\\\\item \\\\textit\\{\\} *\n\\\\item ", replacement = "\\\\item ") |>
+    sub(pattern = "\\\\item (\\\\textit\\{[^}]+\\}) *\n\\\\item ", replacement = "\\\\item \\1 ")
+  tab
+}
+# nota: texto antes da fonte; com_fonte = FALSE omite a fonte; grupos: blocos de linhas
+tabela <- function(dados, ..., escape = TRUE, com_fonte = TRUE, nota = NULL, grupos = NULL,
+                   tamanho = 9) {
+  tab <- kbl(dados, format = "latex", booktabs = TRUE, linesep = "", escape = escape, ...) |>
+    kable_styling(latex_options = c("striped"), position = "center",
+                  stripe_color = "gelo", font_size = tamanho) |>
+    row_spec(0, bold = TRUE, color = "azulprofundo")
+  if (!is.null(grupos)) tab <- pack_rows(tab, index = grupos, color = "azulmedio")
+  texto <- paste(c(nota, if (com_fonte) paste("Fonte:", fonte)), collapse = " ")
+  if (nzchar(texto))
+    tab <- footnote(tab, general = texto, general_title = "", footnote_as_chunk = TRUE,
+                    threeparttable = TRUE) |> juntar_nota()
+  tab
+}
+
+# Gráficos -----------------------------------------------------------------
+paleta <- c(azul_profundo = "#0B1F3A", azul_medio = "#1F3B5C",
+            cinza_azulado = "#A7B1BE", gelo = "#E6E9EF", grafite = "#2B2F36")
+theme_set(
+  theme_minimal(base_size = 10) +
+    theme(text = element_text(colour = paleta[["grafite"]]),
+          panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = paleta[["gelo"]]),
+          strip.text = element_text(face = "bold", colour = paleta[["azul_medio"]]),
+          plot.title = element_text(face = "bold", colour = paleta[["azul_profundo"]], size = 10))
+)
+
+# Números usados no texto ---------------------------------------------------
+n_p <- nrow(bp); n_v <- nrow(bv)
+mun_p <- n_distinct(bp$NM_UE); mun_v <- n_distinct(bv$NM_UE)
+fl_p <- bases$fluxo_prefeitos; fl_v <- bases$fluxo_vereadores
+fxp <- function(padrao, col = "excluidas") fl_p[[col]][str_detect(fl_p$etapa, padrao)]
+fxv <- function(padrao, col = "excluidas") fl_v[[col]][str_detect(fl_v$etapa, padrao)]
+exb <- function(g, col) with(bases$excluidos_bens_vereadores, get(col)[str_detect(grupo, g)])
+
+# Proporção de eleitos por característica, nos dois cargos
+faixas <- c("Até R$ 100 mil", "R$ 100 mil a R$ 500 mil", "R$ 500 mil a R$ 1 milhão", "Acima de R$ 1 milhão")
+niveis_cat <- c("Busca a reeleição", "Não busca", "Coligação", "Federação", "Partido isolado",
+                "Masculino", "Feminino", faixas)
+desc <- bind_rows(Prefeito = bp, Vereador = bv, .id = "cargo") |>
+  transmute(cargo, eleito,
+            `Reeleição` = if_else(reeleicao == "Sim", "Busca a reeleição", "Não busca"),
+            `Agremiação` = as.character(agremiacao), `Gênero` = as.character(genero),
+            `Patrimônio` = case_when(valor_declarado <= 1e5 ~ faixas[1], valor_declarado <= 5e5 ~ faixas[2],
+                                     valor_declarado <= 1e6 ~ faixas[3], TRUE ~ faixas[4])) |>
+  pivot_longer(-c(cargo, eleito), names_to = "variavel", values_to = "categoria") |>
+  group_by(cargo, variavel, categoria) |>
+  summarise(n = n(), eleitos = sum(eleito == "sim"), prop = mean(eleito == "sim"), .groups = "drop") |>
+  mutate(variavel = factor(variavel, levels = c("Reeleição", "Agremiação", "Gênero", "Patrimônio")),
+         categoria = factor(categoria, levels = niveis_cat))
+ds <- function(cargo, cat, col = "prop") desc[[col]][desc$cargo == cargo & desc$categoria == cat]
+
+ktab <- bp |> group_by(n_concorrentes) |>
+  summarise(n = n(), mediana = median(pct_votos), prop = mean(eleito == "sim"), .groups = "drop")
+k_a <- 2; k_b <- 5                     # disputas comparadas no texto (candidatos no município)
+lim_votos <- 10                         # limite de votação ínfima
+num_ext <- function(n) c("um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez")[n]
+mun2t <- str_replace_all(str_to_title(bases$municipios_2turno), "\\b(D[aeo]s?|E)\\b", \(y) str_to_lower(y))
+mun2t_txt <- if (length(mun2t) > 1) paste(paste(head(mun2t, -1), collapse = ", "), "e", tail(mun2t, 1)) else mun2t
+bilhoes <- f(bases$maior_soma_bens / 1e9, 1)
+kt <- function(k, col = "mediana") ktab[[col]][ktab$n_concorrentes == k]
+col_pat <- bp |> group_by(alto = valor_declarado > 1e6) |> summarise(p = mean(agremiacao == "Coligação"))
+
+# Vereadores: assimetria dos votos, sistema proporcional e candidaturas com votação ínfima
+inv <- bv |> group_by(NM_UE) |>
+  summarise(min_el = suppressWarnings(min(total_votos[eleito == "sim"])),
+            max_nao = suppressWarnings(max(total_votos[eleito == "nao"])), .groups = "drop") |>
+  summarise(n = n(), inv = sum(max_nao > min_el))
+gv <- bv |> group_by(genero) |>
+  summarise(n = n(), ate10 = mean(total_votos <= lim_votos), .groups = "drop")
+gvx <- function(g, col = "ate10") gv[[col]][gv$genero == g]
+
+# Perfis, coeficientes e desempenho
+Pp <- function(c, col = "prob") pref$tab_perfis[[col]][pref$tab_perfis$cenario == c]
+Pv <- function(c, col = "prob") ver$tab_perfis[[col]][ver$tab_perfis$cenario == c]
+Vv <- function(c, col = "prev") 10^Pv(c, col)       # fatia prevista (%) para vereador
+rp <- pref$perfis[1, ]; rv <- ver$perfis[1, ]
+lp <- function(t, col = "estimate") co(pref$coef_lm, t, col)
+lv <- function(t, col = "estimate") co(ver$coef_lm, t, col)
+op <- function(t, col = "estimate") co(pref$or, t, col)
+ov <- function(t, col = "estimate") co(ver$or, t, col)
+k_2_3 <- lp("I(100/n_concorrentes)") * (100 / 2 - 100 / 3) - lp("n_concorrentes")
+mp <- pref$metricas; mv <- ver$metricas
+mtx <- function(o, tp) o$matriz$n[o$matriz$tipo == tp]
+cvl <- function(o, m, col = "rmse_medio") o$tab_cv_lm[[col]][o$tab_cv_lm$modelo == m]
+cvg <- function(o, m, col = "auc_media") o$tab_cv_glm[[col]][o$tab_cv_glm$modelo == m]
+lim_r <- function(o, r) o$tab_limiar_premissa$limiar[o$tab_limiar_premissa$razao == r]
+lrt_ok <- function(o) min(o$lrt$p.value[o$lrt$preditor %in% c("escolaridade", "cor_raca")]) < 0.05
+fator_v <- function(x) 10^x                          # erro em log10 -> fator multiplicativo
+n_amostra <- 6000                                     # pontos por gráfico no diagnóstico dos vereadores
+```
+
+```{=latex}
+\tableofcontents
+\clearpage
+```
+
+# Sumário executivo {.unnumbered}
+
+**A pergunta.** O partido quer saber que perfil de candidatura teve mais chance de vencer as eleições municipais de 2024 em Minas Gerais, **para prefeito e para vereador**, a fim de decidir onde concentrar apoio e recursos em 2028 e de avaliar se é possível fazer uma triagem das pré-candidaturas.
+
+**O que os dados mostram.** Foram analisados `r fi(n_p)` candidatos a prefeito e `r fi(n_v)` candidatos a vereador. Para tornar os números concretos, comparamos um candidato de referência de cada cargo com candidatos iguais a ele em tudo, exceto em uma característica:
+
+-   **Buscar a reeleição é o fator mais forte nos dois cargos.** A probabilidade de vitória do candidato a prefeito de referência passa de `r pc(Pp("Perfil de referência"))` para `r pc(Pp("Busca a reeleição"))` se ele já ocupa o cargo, e a do candidato a vereador, de `r pc(Pv("Perfil de referência"))` para `r pc(Pv("Busca a reeleição"))`;
+-   **Para prefeito, a aliança pesa muito.** Coligações elegeram `r pc(ds("Prefeito", "Coligação"))` dos seus candidatos, e partidos sozinhos, `r pc(ds("Prefeito", "Partido isolado"))`. O candidato de referência, sem coligação, cairia para `r pc(Pp("Concorre por partido isolado"))`. Cada concorrente a mais no município também reduz bastante a chance;
+-   **Candidatas venceram menos, sobretudo para vereador.** Com o mesmo perfil, uma candidata a vereadora recebe, em média, cerca de `r pc(10^lv("generoFeminino"))` dos votos de um candidato, e sua probabilidade de vitória cai de `r pc(Pv("Perfil de referência"))` para `r pc(Pv("Candidata mulher"))`. Para prefeito, a diferença também aparece, mas é imprecisa;
+-   **Patrimônio ajuda pouco.** Um patrimônio 10 vezes maior eleva a probabilidade de vitória em poucos pontos: de `r pc(Pp("Perfil de referência"))` para `r pc(Pp("Patrimônio 10 vezes maior"))` (prefeito) e de `r pc(Pv("Perfil de referência"))` para `r pc(Pv("Patrimônio 10 vezes maior"))` (vereador).
+
+**Quanto confiar.** Os padrões são consistentes, mas descrevem o que aconteceu em 2024, e não o efeito garantido de uma decisão: candidatos fortes atraem aliados e tendem a buscar a reeleição. Para uma candidatura específica, a previsão é imprecisa: para prefeito, a fatia de votos prevista erra, em geral, cerca de `r f(mp$rmse_final, 0)` pontos percentuais; para vereador, a votação real de metade dos candidatos ficou entre `r f(1 / fator_v(mv$erro_abs_mediano), 1)` e `r f(fator_v(mv$erro_abs_mediano), 1)` vezes a prevista.
+
+**O que recomendamos.**
+
+1.  Priorizar quem busca a reeleição e, para prefeito, candidaturas em aliança, tratando candidaturas isoladas como apostas de alto risco;
+2.  Levar em conta o número esperado de concorrentes no município ao distribuir recursos;
+3.  Verificar se as candidatas recebem o mesmo apoio e os mesmos recursos que os candidatos, e não usar o patrimônio como critério de escolha;
+4.  Usar o modelo como **triagem inicial** para prefeito (ele apontou `r pc(mp$sensibilidade)` das candidaturas vencedoras) e, para vereador, apenas como apoio, pois apontou `r pc(mv$sensibilidade)` delas;
+5.  Passar a registrar pesquisas de intenção de voto e gastos de campanha, que hoje não estão na base e explicam boa parte do que o modelo erra.
+
+```{=latex}
+\clearpage
+```
+
+# O problema do cliente {#sec-problema}
+
+O cliente é o diretório estadual de um partido político de porte médio em Minas Gerais, aqui tratado de forma genérica. Em 2028, o partido terá de decidir, em centenas de municípios, quais pré-candidaturas a prefeito e a vereador apoiar, com quem se aliar e como dividir recursos limitados de campanha. A pergunta que ele trouxe ao grupo foi: **que perfil de candidatura teve mais chance de se eleger em Minas Gerais em 2024, e quanto podemos confiar nessa resposta para decidir?**
+
+Essa pergunta foi desdobrada em três questões, respondidas para os dois cargos:
+
+-   **Que características estão associadas a mais votos?** Respondida pela regressão linear múltipla (@sec-linear);
+-   **Que características estão associadas a uma chance maior de vencer?** Respondida pela regressão logística (@sec-logistica);
+-   **O modelo serve para fazer uma triagem das pré-candidaturas, e com que margem de erro?** Respondida pela avaliação dos modelos em candidatos que eles não viram (@sec-teste).
+
+Os dois cargos foram analisados com os mesmos passos, mas em modelos separados, porque as regras de cada eleição são diferentes. Para **prefeito**, a eleição é majoritária: vence o candidato mais votado, e nos municípios com mais de 200 mil eleitores pode haver 2º turno. Os partidos podem se aliar em coligações. Para **vereador**, a eleição é proporcional: as vagas da câmara são divididas entre os partidos e as federações conforme os votos de toda a lista, e só depois ocupadas pelos candidatos mais votados de cada lista. Desde 2020, não há coligações nessa eleição. Assim, um candidato a vereador pode ter muitos votos e não se eleger, se a sua lista não alcançar vagas suficientes.
+
+# Os dados {#sec-dados}
+
+Os dados vêm do Portal de Dados Abertos do Tribunal Superior Eleitoral (TSE), que divulga os registros oficiais das candidaturas e dos resultados de cada eleição [@tse_dados]. Foram usados quatro arquivos das eleições municipais de 2024, recortados para Minas Gerais: o cadastro das candidaturas (`consulta_cand`), as informações complementares das candidaturas (`consulta_cand_complementar`), os bens declarados pelos candidatos (`bem_candidato`) e a votação de cada candidato por município e zona eleitoral (`votacao_candidato_munzona`). A documentação de cada arquivo está nos leiames do TSE [@tse_leiame_candidatos; @tse_leiame_bens; @tse_leiame_resultados].
+
+Os dados cobrem **todas** as candidaturas do estado: não há sorteio de amostra nem pesos, e os resultados descrevem a eleição de 2024 em Minas Gerais. O 1º turno ocorreu em 6 de outubro de 2024 e o 2º turno, nos municípios em que houve, em 27 de outubro. Em cada arquivo, uma linha representa uma coisa diferente: uma candidatura, um bem declarado ou a votação de um candidato em uma zona eleitoral. Os arquivos foram combinados pelo código único do candidato (`SQ_CANDIDATO`), e **em cada uma das duas bases analisadas cada linha é um candidato**. A @tbl-variaveis lista as variáveis que entram nos modelos; o dicionário completo está no Apêndice A.
+
+```{r}
+#| label: tbl-variaveis
+#| tbl-cap: "Variáveis usadas nos modelos"
+tribble(
+  ~Variável, ~`O que mede`, ~`Unidade ou categorias`,
+  "Fatia dos votos", "Votos válidos do candidato no 1º turno ÷ votos válidos de todos os candidatos ao mesmo cargo no município", "Porcentagem; para vereador, em escala log10",
+  "Eleito", "Se o candidato terminou a eleição eleito (prefeito: após o 2º turno, onde houve)", "Sim (evento); não",
+  "Reeleição", "Se o candidato já ocupava o cargo e buscava a reeleição", "Não (referência); sim",
+  "Agremiação", "Como a candidatura foi registrada", "Prefeito: coligação (ref.), federação, partido isolado. Vereador: partido isolado (ref.), federação",
+  "Concorrentes", "Candidatos ao mesmo cargo com votos no município (k)", paste0("Prefeito: ", min(bp$n_concorrentes), " a ", max(bp$n_concorrentes), ". Vereador: ", min(bv$n_concorrentes), " a ", fi(max(bv$n_concorrentes))),
+  "Vagas e lista", "Só vereador: vagas da câmara; candidatos da mesma lista (partido ou federação) no município", "Contagens",
+  "Patrimônio", "Soma dos bens declarados ao TSE", "R$, em escala log10: +1 = patrimônio 10 vezes maior",
+  "Gênero", "Gênero declarado", "Masculino (referência); feminino",
+  "Idade", "Idade na data do 1º turno", "Anos completos",
+  "Escolaridade", "Grau de instrução declarado", "Superior completo (referência) a fundamental ou menos",
+  "Cor/raça", "Cor/raça autodeclarada", "Branca (referência); parda; preta; outras ou não informada"
+) |>
+  tabela(tamanho = 8.5) |>
+  column_spec(1, width = "2.3cm", bold = TRUE) |>
+  column_spec(2, width = "6.9cm") |>
+  column_spec(3, width = "6.3cm")
+```
+
+Todas as características do candidato são conhecidas **antes** da votação, o que permite aplicá-las a pré-candidaturas futuras. Informações conhecidas só depois da eleição, como o total de votos, não entram como preditoras.
+
+# Preparação e qualidade dos dados {#sec-preparacao}
+
+Dos `r fi(bases$n_bruto)` registros de candidaturas de Minas Gerais em 2024, chegou-se a duas bases de modelagem: `r fi(n_p)` candidatos a prefeito e `r fi(n_v)` candidatos a vereador. A @tbl-fluxo mostra cada etapa, com o número de observações excluídas e restantes.
+
+```{r}
+#| label: tbl-fluxo
+#| tbl-cap: "Da base bruta às bases de modelagem"
+fm <- function(x) ifelse(is.na(x), "—", fi(x))
+tibble(etapa = fl_p$etapa,
+       pe = fm(fl_p$excluidas), pr = fi(fl_p$restantes),
+       ve = fm(fl_v$excluidas), vr = fi(fl_v$restantes)) |>
+  mutate(etapa = str_remove(etapa, " \\(prefeito: 1º turno\\)"),
+         etapa = if_else(row_number() == 2, paste0(etapa, " (prefeito: 1º turno)"), etapa)) |>
+  tabela(col.names = c("Etapa", "Excluídas", "Restantes", "Excluídas", "Restantes"),
+         align = c("l", "r", "r", "r", "r"), tamanho = 8.5) |>
+  add_header_above(c(" " = 1, "Prefeitos" = 2, "Vereadores" = 2), bold = TRUE, color = "azulprofundo") |>
+  column_spec(1, width = "8.6cm") |>
+  row_spec(nrow(fl_p), bold = TRUE)
+```
+
+Cinco decisões mudam o resultado e merecem destaque:
+
+-   **Votos válidos, e não votos nominais.** A documentação do TSE separa os votos dados ao candidato dos votos que, por indeferimento do registro, foram anulados pela Justiça Eleitoral e não contam para ninguém. Foram usados os votos válidos, e as candidaturas com todos os votos anulados foram excluídas (`r fi(fxp("anulados"))` para prefeito e `r fi(fxv("anulados"))` para vereador);
+-   **Somente o 1º turno para prefeito.** Em mun2t_txt, que tiveram 2º turno, as características e os votos foram tomados do 1º turno, e o resultado final (eleito ou não), da situação após o 2º turno;
+-   **Municípios sem disputa para prefeito.** Nos municípios com candidato único (`r fi(fxp("candidato único"))` candidaturas), ele vence com certeza, e mantê-los faria os modelos parecerem melhores do que são. Também foram excluídas as `r fi(fxp("vencedor"))` candidaturas de municípios cujo vencedor ficou fora da base;
+-   **Vereadores eleitos.** Foram considerados eleitos os candidatos com situação "eleito por quociente partidário" ou "eleito por média". Os suplentes foram tratados como não eleitos;
+-   **Patrimônio sem registro.** O arquivo complementar informa se o candidato declarou possuir bens. Quem declarou não possuir bens ficou com patrimônio zero. Quem declarou possuir bens, mas não tem nenhum bem na base, ficou sem valor e foi excluído: `r fi(fxp("sem registro na base de bens"))` candidatos a prefeito e `r fi(fxv("sem registro na base de bens"))` a vereador, ou `r pc(fxv("sem registro na base de bens") / fxv("vencedor", "restantes"))` destes. Os vereadores excluídos são diferentes dos mantidos: `r pc(exb("Excluídos", "prop_eleitos"), 1)` deles foram eleitos, contra `r pc(exb("Mantidos", "prop_eleitos"), 1)` dos mantidos, e `r pc(exb("Excluídos", "prop_mulheres"))` são mulheres, contra `r pc(exb("Mantidos", "prop_mulheres"))`. A base de vereadores representa melhor, portanto, as candidaturas mais estruturadas (@sec-limitacoes).
+
+Os tratamentos de rotina (padronização de textos, agrupamento de categorias raras, cálculo da idade e erros de cadastro) estão no Apêndice B. Nas bases de modelagem não há valores ausentes. Por fim, cada base foi dividida, por sorteio, em uma parte de **treino** (`r pc(prop_treino)`: `r fi(nrow(pref$treino))` prefeitos e `r fi(nrow(ver$treino))` vereadores), usada para ajustar e escolher os modelos, e uma parte de **teste** (`r fi(nrow(pref$teste))` e `r fi(nrow(ver$teste))`), guardada para medir o erro em candidatos que os modelos não viram. O sorteio usou uma semente fixa e manteve a mesma proporção de eleitos nas duas partes: `r pc(mean(bp$eleito == "sim"))` entre os prefeitos e `r pc(mean(bv$eleito == "sim"))` entre os vereadores.
+
+# O que os dados mostram {#sec-exploracao}
+
+**Quem já ocupava o cargo venceu muito mais, nos dois cargos.** Entre os candidatos a prefeito que buscavam a reeleição, `r pc(ds("Prefeito", "Busca a reeleição"))` venceram, contra `r pc(ds("Prefeito", "Não busca"))` dos demais. Entre os candidatos a vereador, `r pc(ds("Vereador", "Busca a reeleição"))` contra `r pc(ds("Vereador", "Não busca"))` (@fig-perfil).
+
+```{r}
+#| label: fig-perfil
+#| fig-cap: !expr 'paste0("Proporção de eleitos por característica: buscar a reeleição e, para prefeito, concorrer por coligação são as características mais ligadas à vitória")'
+#| fig-width: 6.5
+#| fig-height: 3.6
+desc |>
+  mutate(rotulo = paste0(pc(prop), " (", fi(eleitos), " de ", fi(n), ")")) |>
+  ggplot(aes(prop, fct_rev(categoria))) +
+  geom_col(fill = paleta[["azul_medio"]], width = 0.65) +
+  geom_text(aes(label = rotulo), hjust = -0.06, size = 2.5, colour = paleta[["grafite"]]) +
+  geom_blank(aes(x = prop * if_else(cargo == "Vereador", 2.35, 1.95))) +
+  facet_grid(variavel ~ cargo, scales = "free", space = "free_y") +
+  scale_x_continuous(labels = \(x) pc(x), expand = c(0, 0),
+                     breaks = \(l) seq(0, min(1, l[2]), by = if (l[2] > 1.2) 0.25 else 0.2)) +
+  labs(x = "Candidatos eleitos", y = NULL) +
+  theme(strip.text.y = element_text(angle = 0, hjust = 0), panel.spacing.x = unit(2, "lines"),
+        panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+        panel.background = element_rect(fill = "white", colour = NA),
+        plot.background = element_rect(fill = "white", colour = NA))
+```
+
+**Para prefeito, a forma de registro da candidatura também pesa.** Coligações elegeram `r pc(ds("Prefeito", "Coligação"))` dos seus candidatos, contra `r pc(ds("Prefeito", "Partido isolado"))` dos partidos isolados e `r pc(ds("Prefeito", "Federação"))` das federações. A federação, em que partidos se unem por quatro anos, concorre como um único partido e pode, ela própria, integrar uma coligação. Para vereador, em que não há coligações, partidos isolados e federações tiveram proporções de eleitos parecidas.
+
+**Gênero e patrimônio.** As candidatas venceram menos nos dois cargos, e a diferença é maior para vereador: foram eleitas `r pc(ds("Vereador", "Feminino"))` das candidatas, contra `r pc(ds("Vereador", "Masculino"))` dos candidatos. A proporção de eleitos cresce com o patrimônio declarado, mas candidatos mais ricos também diferem em outras características: para prefeito, `r pc(col_pat$p[col_pat$alto])` dos candidatos com mais de R\$ 1 milhão concorreram por coligação, contra `r pc(col_pat$p[!col_pat$alto])` dos demais. Separar o papel de cada fator é a tarefa dos modelos da @sec-modelos.
+
+**Para prefeito, a fatia de votos depende de quantos disputam.** A @fig-concorrentes tem uma caixa para cada número de candidatos no município. A linha grossa dentro da caixa é a mediana: metade dos candidatos teve uma fatia maior que ela, e metade, menor. A caixa reúne a metade dos candidatos com votação intermediária, as hastes mostram até onde vão os demais, e os pontos isolados são casos fora do padrão. Nos municípios com `r num_ext(k_a)` candidatos, a fatia mediana foi de `r f(kt(k_a), 0)`% dos votos válidos; com `r num_ext(k_b)`, de `r f(kt(k_b), 0)`%. As caixas descem à medida que o número de candidatos aumenta e seguem de perto a linha tracejada, que marca a divisão igualitária dos votos (100 dividido pelo número de candidatos), como um bolo repartido em mais pedaços. A proporção de eleitos acompanha esse padrão: `r pc(kt(k_a, "prop"))` com `r num_ext(k_a)` candidatos e `r pc(kt(k_b, "prop"))` com `r num_ext(k_b)`.
+
+```{r}
+#| label: fig-concorrentes
+#| fig-cap: "Prefeito: fatia dos votos válidos de cada candidato, conforme o número de candidatos no município."
+#| fig-width: 6.3
+#| fig-height: 2.1
+ggplot(bp, aes(n_concorrentes, pct_votos)) +
+  geom_boxplot(aes(group = n_concorrentes), fill = paleta[["gelo"]],
+               colour = paleta[["azul_medio"]], outlier.size = 0.6) +
+  stat_function(aes(linetype = "Divisão igualitária dos votos (100/k)"),
+                fun = \(x) 100 / x, colour = paleta[["azul_profundo"]],
+                xlim = range(bp$n_concorrentes)) +
+  scale_linetype_manual(values = "dashed", name = NULL) +
+  scale_x_continuous(breaks = sort(unique(bp$n_concorrentes))) +
+  labs(x = "Candidatos a prefeito no município (k)", y = "Fatia dos votos válidos (%)") +
+  theme(legend.position = "top", legend.justification = "right",
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(2, "pt"),
+        legend.text = element_text(size = 8),
+        legend.key.width = unit(1.2, "cm"))
+```
+
+**Para vereador, os votos são muito concentrados.** Nos `r fi(mun_v)` municípios, a mediana é de `r fi(median(bv$n_concorrentes))` candidatos para `r fi(median(bv$vagas))` vagas. A fatia mediana de um candidato é de apenas `r f(median(bv$pct_votos), 2)`% dos votos do município, mas alguns passam de `r f(quantile(bv$pct_votos, 0.99), 0)`%. Por isso, a fatia de votos dos vereadores foi analisada em escala logarítmica (@sec-linear). Como as vagas vão primeiro para as listas, em `r fi(inv$inv)` dos `r fi(inv$n)` municípios algum candidato não eleito teve mais votos que algum eleito. Há ainda muitas candidaturas com votação ínfima: `r pc(gvx("Feminino"))` das `r fi(gvx("Feminino", "n"))` candidatas tiveram até `r lim_votos` votos, contra `r pc(gvx("Masculino"))` dos candidatos.
+
+# Modelos: o que explicam e o que preveem {#sec-modelos}
+
+Para cada cargo foram usados dois modelos, ambos ajustados apenas no treino. A **regressão linear múltipla** descreve como os votos variam com as características do candidato; a **regressão logística** estima a probabilidade de vitória [@james2021]. Os dois mostram **associações**, ou seja, comparam candidatos que diferem em uma característica e são iguais nas demais. Não mostram o efeito de mudar essa característica (@sec-limitacoes). A escolha de cada modelo final entre os candidatos está na @sec-cv.
+
+## Regressão linear: os votos {#sec-linear}
+
+Para **prefeito**, a resposta é a fatia dos votos válidos, em pontos percentuais (p.p.), e o modelo final inclui, além das características da @tbl-variaveis, a parcela igualitária 100/k, que representa a divisão do bolo vista na @fig-concorrentes. Para **vereador**, a resposta é o log10 da fatia dos votos, e o modelo final inclui também o log10 do número de concorrentes, que faz o mesmo papel. Para facilitar a leitura, os coeficientes dos vereadores foram convertidos em **variação percentual nos votos**: −50% significa metade dos votos. A @tbl-coef-lm traz as estimativas com intervalos de confiança de 95% (IC 95%), a faixa de valores compatíveis com os dados.
+
+```{r}
+#| label: tbl-coef-lm
+#| tbl-cap: "Regressão linear: diferença média nos votos associada a cada característica, com as demais fixas (treino)"
+full_join(
+  pref$coef_lm |> transmute(term, p = paste(f(estimate, 1), ic(conf.low, conf.high, 1))),
+  ver$coef_lm |> transmute(term, v = paste(f(pv(estimate), 1), ic(pv(conf.low), pv(conf.high), 1))),
+  by = "term") |>
+  filter(term != "(Intercept)") |>
+  arrange(match(term, ordem_termos)) |>
+  transmute(rotulo(term), coalesce(p, "—"), coalesce(v, "—")) |>
+  tabela(col.names = c("Característica", "Prefeito: p.p. [IC 95%]", "Vereador: % nos votos [IC 95%]"),
+         align = c("l", "r", "r"), tamanho = 8.5,
+         nota = paste0("Agremiação: a referência é a coligação para prefeito e o partido isolado para vereador. ",
+                       "Treino: ", fi(nrow(pref$treino)), " prefeitos e ", fi(nrow(ver$treino)), " vereadores.")) |>
+  column_spec(1, width = "6.6cm")
+```
+
+Mantidas fixas as demais características:
+
+-   **Reeleição.** Para prefeito, quem busca a reeleição recebe, em média, `r f(lp("reeleicaoSim"), 1)` p.p. a mais dos votos. Para vereador, recebe cerca de `r f(10^lv("reeleicaoSim"), 1)` vezes os votos de quem não ocupa o cargo. É a maior diferença entre as características do próprio candidato;
+-   **Agremiação.** Para prefeito, candidatos de partido isolado recebem, em média, `r f(abs(lp("agremiacaoPartido isolado")), 1)` p.p. a menos do que os de coligação, e os de federação, `r f(abs(lp("agremiacaoFederação")), 1)` p.p. a menos. Para vereador, a diferença entre federação e partido isolado é pequena (`r f(pv(lv("agremiacaoFederação")), 1)`%), e o que pesa é o tamanho da lista: cada candidato a mais na mesma lista está associado a `r f(pv(lv("tam_lista")), 1)`% a mais de votos, sinal de partidos mais organizados no município;
+-   **Número de concorrentes.** Para prefeito, os termos k e 100/k devem ser lidos juntos: passar de `r num_ext(3)` para `r num_ext(2)` candidatos está associado a `r f(k_2_3, 1)` p.p. a mais de votos. Para vereador, mais concorrentes significam uma fatia menor para cada um. Os termos de concorrentes e vagas andam juntos, porque municípios maiores têm mais candidatos e mais vagas, e só devem ser lidos em conjunto (Apêndice C);
+-   **Patrimônio.** Um patrimônio 10 vezes maior está associado a `r f(lp("log10_patrimonio"), 1)` p.p. a mais para prefeito e a `r f(pv(lv("log10_patrimonio")), 0)`% a mais de votos para vereador: diferenças reais, mas pequenas;
+-   **Gênero e idade.** Candidatas a prefeita recebem, em média, `r f(abs(lp("generoFeminino")), 1)` p.p. a menos, e candidatas a vereadora, `r f(abs(pv(lv("generoFeminino"))), 0)`% menos votos do que candidatos de mesmo perfil. Candidatos mais velhos recebem um pouco menos votos nos dois cargos;
+-   **Escolaridade e cor/raça.** Para prefeito, os intervalos são largos e, em sua maioria, incluem o zero. Para vereador, com uma base muito maior, candidatos com menos escolaridade e candidatos pardos e pretos receberam menos votos, com diferenças moderadas.
+
+**Qualidade do ajuste.** O modelo de prefeito explica `r pc(pref$ajuste_lm$R2)` das diferenças de votação entre os candidatos do treino (R² ajustado = `r f(pref$ajuste_lm$R2_ajustado, 3)`; erro padrão residual, RSE, de `r f(pref$ajuste_lm$RSE, 1)` p.p.), e o de vereador, `r pc(ver$ajuste_lm$R2)` (R² ajustado = `r f(ver$ajuste_lm$R2_ajustado, 3)`; RSE de `r f(ver$ajuste_lm$RSE, 2)` em log10). Em palavras simples: o restante das diferenças de votação, `r pc(1 - pref$ajuste_lm$R2)` para prefeito e `r pc(1 - ver$ajuste_lm$R2)` para vereador, depende de fatores que a base não mede.
+
+**Diagnóstico, em resumo** (gráficos no Apêndice C). Para prefeito, os termos de concorrentes eliminaram a variação sistemática dos resíduos com o número de candidatos, e as previsões impossíveis (fatias abaixo de 0%) caíram de `r pref$resumo_diag$prev_neg_amp` para `r pref$resumo_diag$prev_neg` no treino. Para vereador, a escala logarítmica tornou os resíduos aproximadamente simétricos, mas há mais resíduos muito negativos do que o esperado: são candidatos com votação quase nula, bem abaixo do previsto para o seu perfil. Nos dois cargos, candidatos do mesmo município disputam os mesmos votos, de modo que seus erros não são independentes e os intervalos tendem a ser um pouco otimistas. Nenhuma observação sozinha altera os resultados: a distância de Cook, que mede quanto o ajuste muda ao retirar um candidato, ficou muito abaixo de 1 (máximo de `r f(pref$resumo_diag$max_cook, 3)` e `r f(ver$resumo_diag$max_cook, 3)`).
+
+## Regressão logística: a chance de vencer {#sec-logistica}
+
+Os resultados são lidos como **razões de chances** (RC). A chance é a probabilidade de vencer dividida pela de perder: 50% de probabilidade equivale a chance 1, e 20% a chance 0,25. Uma RC de 0,5 indica chance pela metade; uma RC igual a 1, nenhuma diferença (@tbl-or).
+
+```{r}
+#| label: tbl-or
+#| tbl-cap: "Regressão logística: razões de chances de vitória, com as demais características fixas (treino)"
+full_join(
+  pref$or |> transmute(term, p = paste(f(estimate, 2), ic(conf.low, conf.high))),
+  ver$or |> transmute(term, v = paste(f(estimate, 2), ic(conf.low, conf.high))),
+  by = "term") |>
+  filter(term != "(Intercept)") |>
+  arrange(match(term, ordem_termos)) |>
+  transmute(rotulo(term), coalesce(p, "—"), coalesce(v, "—")) |>
+  tabela(col.names = c("Característica", "Prefeito: RC [IC 95%]", "Vereador: RC [IC 95%]"),
+         align = c("l", "r", "r"), tamanho = 8.5,
+         nota = "Agremiação: a referência é a coligação para prefeito e o partido isolado para vereador.") |>
+  column_spec(1, width = "6.6cm")
+```
+
+Mantidas fixas as demais características, buscar a reeleição multiplica a chance de vitória por `r f(op("reeleicaoSim"), 1)` para prefeito e por `r f(ov("reeleicaoSim"), 1)` para vereador. Para prefeito, a chance de um candidato de partido isolado é cerca de `r f(1 / op("agremiacaoPartido isolado"), 0)` vezes menor que a de um candidato de coligação, e cada concorrente a mais a multiplica por `r f(op("n_concorrentes"), 2)`. Para vereador, cada candidato a mais na lista multiplica a chance por `r f(ov("tam_lista"), 2)`. Ser mulher multiplica a chance por `r f(ov("generoFeminino"), 2)` para vereador e por `r f(op("generoFeminino"), 2)` para prefeito, `r if (sig(pref$or, "generoFeminino", 1)) "com intervalo que não inclui 1" else "mas, neste caso, o intervalo inclui 1 e a estimativa é imprecisa"`. Escolaridade e cor/raça, testadas em conjunto, `r if (lrt_ok(pref)) "mostraram alguma" else "não mostraram"` associação clara com a vitória para prefeito, e `r if (lrt_ok(ver)) "mostraram" else "não mostraram"` associação para vereador.
+
+Razões de chances são difíceis de interpretar diretamente. A @tbl-perfis as traduz em probabilidades para o perfil de referência de cada cargo e para variações dele que interessam ao partido. A tabela traz também a fatia de votos prevista pelo modelo linear, com o intervalo de predição de 95% (IP 95%), a faixa em que deve cair a votação de **um** candidato com aquele perfil.
+
+```{r}
+#| label: tbl-perfis
+#| tbl-cap: "Probabilidade de vitória e fatia de votos previstas para o perfil de referência de cada cargo e para variações dele"
+bind_rows(
+  pref$tab_perfis |> transmute(cenario, prob, prob_inf, prob_sup,
+                               fat = f(prev, 0), ip = ic(pmax(ip_inf, 0), ip_sup, 0)),
+  ver$tab_perfis |> transmute(cenario, prob, prob_inf, prob_sup,
+                              fat = f(10^prev, 1), ip = ic(10^ip_inf, 10^ip_sup, 1))
+) |>
+  transmute(cenario, pc(prob), ic(100 * prob_inf, 100 * prob_sup, 0), fat, ip) |>
+  tabela(col.names = c("Cenário", "Prob. de vitória", "IC 95% (%)", "Fatia de votos (%)", "IP 95% (%)"),
+         align = c("l", "r", "c", "r", "c"), tamanho = 8.5,
+         grupos = c("Prefeito" = nrow(pref$tab_perfis), "Vereador" = nrow(ver$tab_perfis)),
+         nota = paste0("Referência para prefeito: homem branco, ", rp$idade, " anos, superior completo, coligação, ",
+                       reais(rp$valor_declarado), " em bens, não busca a reeleição, ", rp$n_concorrentes,
+                       " candidatos no município. Referência para vereador: homem branco, ", rv$idade,
+                       " anos, médio completo, partido isolado, ", reais(rv$valor_declarado),
+                       " em bens, não busca a reeleição, município com ", rv$n_concorrentes, " candidatos e ",
+                       rv$vagas, " vagas, lista com ", rv$tam_lista,
+                       " candidatos (medianas da base). Cada linha muda só uma característica. IP de prefeito truncado em 0%.")) |>
+  column_spec(1, width = "5.6cm")
+```
+
+A mesma razão de chances produz variações de probabilidade diferentes conforme o ponto de partida: perto de 50% a curva é mais inclinada, e perto de 0% ou de 100% quase não se move. Para o prefeito de referência, concorrer sem coligação reduz a probabilidade de vitória em `r f(100 * (Pp("Perfil de referência") - Pp("Concorre por partido isolado")), 0)` p.p., enquanto multiplicar o patrimônio por 10 a aumenta em `r f(100 * (Pp("Patrimônio 10 vezes maior") - Pp("Perfil de referência")), 0)` p.p. Para o vereador de referência, buscar a reeleição a eleva em `r f(100 * (Pv("Busca a reeleição") - Pv("Perfil de referência")), 0)` p.p. Os intervalos de predição são largos: o perfil indica a tendência, e não o resultado de um candidato.
+
+## Validação cruzada: a escolha dos modelos {#sec-cv}
+
+Para escolher os modelos sem usar o teste, foi feita **validação cruzada com `r n_dobras` dobras** no treino de cada cargo [@james2021, cap. 5]. O treino foi dividido em `r n_dobras` partes; cada modelo candidato foi ajustado em `r n_dobras - 1` delas e avaliado na parte que ficou de fora, e o processo se repetiu até cada parte ser avaliada uma vez. As dobras foram sorteadas uma única vez, com semente fixa, e são as mesmas para todos os candidatos do mesmo cargo, o que torna a comparação justa (@tbl-cv).
+
+```{r}
+#| label: tbl-cv
+#| tbl-cap: !expr 'paste0("Validação cruzada com ", n_dobras, " dobras no treino: erro médio dos modelos lineares (RMSE) e capacidade de ordenação dos logísticos (AUC)")'
+linhas_cv <- function(o, unid, d) {
+  bind_rows(
+    o$tab_cv_lm |> transmute(tipo = paste0("Linear (RMSE, ", unid, ")"), modelo, coef = coeficientes,
+                             medida = f(rmse_medio, d), ep = f(ep, d), final = modelo == o$nome_lm),
+    o$tab_cv_glm |> transmute(tipo = "Logístico (AUC)", modelo, coef = coeficientes,
+                              medida = f(auc_media, 3), ep = f(ep, 3), final = modelo == o$nome_glm))
+}
+tab_cv <- bind_rows(linhas_cv(pref, "p.p.", 2), linhas_cv(ver, "log10", 3))
+tab_cv |>
+  select(-final) |>
+  tabela(col.names = c("Tipo", "Modelo", "Coeficientes", "RMSE ou AUC médio", "Erro-padrão"),
+         align = c("l", "l", "r", "r", "r"), tamanho = 8.5,
+         grupos = c("Prefeito" = nrow(linhas_cv(pref, "", 2)), "Vereador" = nrow(linhas_cv(ver, "", 3))),
+         nota = "Em negrito, os modelos escolhidos. Erro-padrão da média entre as dobras.") |>
+  row_spec(which(tab_cv$final), bold = TRUE)
+```
+
+-   **Modelos lineares.** O RMSE (raiz do erro quadrático médio) mede quanto o modelo erra em candidatos que não viu. Nos dois cargos, o modelo inicial (patrimônio, escolaridade e gênero) quase não supera o modelo nulo, que prevê a média para todos, e o modelo ampliado, com todas as características, reduz bastante o erro. O termo de concorrentes (modificado) reduz o erro um pouco mais e corrige a curvatura dos resíduos vista no diagnóstico (Apêndice C). Para prefeito, a candidatura à reeleição, que no Check-in 3 só entrava no modelo dos vereadores, foi testada como candidata adicional e reduziu o erro de `r f(cvl(pref, "Modificado"), 1)` para `r f(cvl(pref, "Modificado + reeleição"), 1)` p.p.;
+-   **Modelos logísticos.** A AUC é a proporção de vezes em que, comparando um eleito e um derrotado, o modelo dá probabilidade maior ao eleito (0,5 equivale a um sorteio). Só com patrimônio, a AUC fica pouco acima do sorteio (`r f(cvg(pref, "Simples"), 2)` e `r f(cvg(ver, "Simples"), 2)`). O modelo múltiplo chega a `r f(cvg(ver, "Múltiplo"), 2)` para vereador e, com a reeleição, a `r f(cvg(pref, "Múltiplo + reeleição"), 2)` para prefeito.
+
+## Limiar pelo custo dos erros e avaliação final no teste {#sec-teste}
+
+**O limiar.** Para fazer a triagem, o partido precisa de um limiar: candidaturas com probabilidade prevista igual ou maior que ele são apontadas como competitivas. Há dois erros possíveis. No **falso negativo**, o modelo descarta uma candidatura que venceria, e o partido pode perder uma prefeitura ou uma cadeira por quatro anos. No **falso positivo**, o modelo aponta uma candidatura que perde, e o partido gasta recursos sem retorno. Na conversa com o cliente, o grupo assumiu como premissa que **o primeiro erro custa `r f(razao_custo, 0)` vezes o segundo**. Em cada cargo, o limiar escolhido é o que minimiza o custo total dos erros nas previsões da validação cruzada, ainda sem tocar no teste (@fig-custo).
+
+```{r}
+#| label: fig-custo
+#| fig-cap: !expr 'paste0("Com um falso negativo custando ", f(razao_custo, 0), " vezes um falso positivo, o menor custo está no limiar ", f(pref$limiar, 2), " para prefeito e ", f(ver$limiar, 2), " para vereador; a faixa cinza fica a menos de 2% do mínimo (validação cruzada no treino)")'
+#| fig-width: 6.5
+#| fig-height: 2.1
+custos <- bind_rows(Prefeito = pref$tab_custos, Vereador = ver$tab_custos, .id = "cargo")
+plano <- custos |> group_by(cargo) |> filter(custo_medio <= 1.02 * min(custo_medio)) |>
+  summarise(xmin = min(limiar), xmax = max(limiar))
+lims <- tibble(cargo = c("Prefeito", "Vereador"), limiar = c(pref$limiar, ver$limiar))
+ggplot(custos, aes(limiar, custo_medio)) +
+  geom_rect(data = plano, aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf),
+            inherit.aes = FALSE, fill = paleta[["gelo"]]) +
+  geom_line(colour = paleta[["azul_medio"]], linewidth = 0.8) +
+  geom_vline(data = lims, aes(xintercept = limiar), linetype = "dashed", colour = paleta[["azul_profundo"]]) +
+  geom_text(data = lims, aes(x = limiar + 0.03, y = Inf, label = paste("limiar:", f(limiar, 2))),
+            vjust = 1.5, hjust = 0, size = 3, colour = paleta[["azul_profundo"]]) +
+  facet_wrap(~ cargo, scales = "free_y") +
+  scale_x_continuous(breaks = seq(0.1, 0.9, 0.2), labels = \(x) f(x, 1)) +
+  scale_y_continuous(labels = \(x) f(x, 2)) +
+  labs(x = "Limiar de probabilidade", y = "Custo médio por candidatura\n(em unidades de falso positivo)") +
+  theme(panel.spacing.x = unit(1.2, "lines"))
+```
+
+`r if (max(pref$limiar, ver$limiar) < 0.5) "Os dois limiares ficam abaixo do valor convencional de 0,5, porque perder uma candidatura vencedora pesa mais para o cliente." else "Os limiares dependem de quanto pesa, para o cliente, perder uma candidatura vencedora."` Se o partido julgar que os dois erros custam o mesmo, os limiares sobem para `r f(lim_r(pref, 1), 2)` (prefeito) e `r f(lim_r(ver, 1), 2)` (vereador); se o falso negativo custar três vezes mais, descem para `r f(lim_r(pref, 3), 2)` e `r f(lim_r(ver, 3), 2)` (Apêndice C).
+
+**A avaliação final.** Só depois de escolhidos os modelos e os limiares, os conjuntos de teste foram usados, uma única vez. No modelo linear de prefeito, o RMSE de teste é de `r f(mp$rmse_final, 1)` p.p., contra `r f(mp$rmse_nulo, 1)` p.p. do modelo nulo, que prevê para todos a média do treino. No de vereador, é de `r f(mv$rmse_final, 3)` em log10, contra `r f(mv$rmse_nulo, 3)`. Os dois valores são próximos dos obtidos na validação cruzada, o que indica que os modelos não decoraram o treino. Para os modelos logísticos, a @tbl-matriz mostra as matrizes de confusão e a @tbl-metricas, as medidas de desempenho, calculadas com o evento "eleito" como classe positiva.
+
+```{r}
+#| label: tbl-matriz
+#| tbl-cap: !expr 'paste0("Matrizes de confusão no teste (limiar ", f(pref$limiar, 2), " para prefeito e ", f(ver$limiar, 2), " para vereador)")'
+matriz_tab <- function(o) {
+  o$matriz |>
+    mutate(celula = paste0(fi(n), " (", tipo, ")"),
+           previsto = recode(previsto, nao = "Previsto: não competitivo", sim = "Previsto: competitivo"),
+           observado = recode(observado, nao = "Perdeu", sim = "Venceu")) |>
+    select(previsto, observado, celula) |>
+    pivot_wider(names_from = observado, values_from = celula)
+}
+bind_rows(matriz_tab(pref), matriz_tab(ver)) |>
+  rename(` ` = previsto) |>
+  tabela(align = c("l", "c", "c"), com_fonte = FALSE, grupos = c("Prefeito" = 2, "Vereador" = 2),
+         nota = "VP: verdadeiro positivo; FP: falso positivo; FN: falso negativo; VN: verdadeiro negativo.") |>
+  column_spec(1, width = "5cm") |>
+  column_spec(2:3, width = "3.2cm")
+```
+
+```{r}
+#| label: tbl-metricas
+#| tbl-cap: "Desempenho dos modelos logísticos no teste"
+tribble(
+  ~Medida, ~Prefeito, ~Vereador, ~`O que significa para o partido`,
+  "Sensibilidade", pc(mp$sensibilidade), pc(mv$sensibilidade), "Das candidaturas que venceram, quantas o modelo apontou",
+  "Especificidade", pc(mp$especificidade), pc(mv$especificidade), "Das candidaturas que perderam, quantas o modelo descartou",
+  "Precisão", pc(mp$precisao), pc(mv$precisao), "Das candidaturas apontadas, quantas venceram",
+  "Acurácia", pc(mp$acuracia), pc(mv$acuracia), "Acertos no total",
+  "Acurácia da régua", pc(mp$acuracia_regua), pc(mv$acuracia_regua), "Acertos de apostar sempre na derrota",
+  "AUC", f(mp$auc, 2), f(mv$auc, 2), "Chance de o modelo ordenar um eleito acima de um derrotado",
+  "Custo por candidatura", f(mp$custo_medio, 2), f(mv$custo_medio, 2), paste0("Pela premissa do cliente; não apoiar ninguém custaria ", f(mp$custo_nenhum, 2), " e ", f(mv$custo_nenhum, 2))
+) |>
+  tabela(align = c("l", "r", "r", "l"), tamanho = 8.5) |>
+  column_spec(1, width = "3.2cm") |>
+  column_spec(4, width = "8.2cm")
+```
+
+Para **prefeito**, o modelo apontou `r fi(mtx(pref, "VP"))` das `r fi(mtx(pref, "VP") + mtx(pref, "FN"))` candidaturas vencedoras do teste e, em troca, `r fi(mtx(pref, "FP"))` que perderam: só `r pc(mp$precisao)` da lista de "competitivos" venceu. Para **vereador**, a tarefa é mais difícil, porque só `r pc(mean(ver$teste$eleito == "sim"))` dos candidatos se elegem e a vitória depende também dos votos da lista: o modelo apontou `r fi(mtx(ver, "VP"))` das `r fi(mtx(ver, "VP") + mtx(ver, "FN"))` vencedoras, e a acurácia quase não supera a de apostar sempre na derrota, mas essa regra não apontaria nenhuma candidatura vencedora. Nos dois cargos, o custo pelo critério do cliente `r if (mp$custo_medio < min(mp$custo_nenhum, mp$custo_todos) && mv$custo_medio < min(mv$custo_nenhum, mv$custo_todos)) "ficou abaixo do de não apoiar ninguém e do de apoiar todas" else "não ficou abaixo das alternativas simples em todos os casos"`, e a AUC de teste ficou próxima da validação cruzada.
+
+**O erro em palavras simples.** Para uma candidatura a prefeito, o modelo erra a fatia de votos, em geral, em cerca de `r f(mp$rmse_final, 0)` pontos percentuais para mais ou para menos, e para metade dos candidatos do teste o erro foi de até `r f(mp$erro_abs_mediano, 0)` pontos: o bastante para separar candidaturas fortes de fracas, mas não para dizer quem vence uma disputa apertada. Para vereador, o erro é multiplicativo: para metade dos candidatos, a votação real ficou entre `r f(1 / fator_v(mv$erro_abs_mediano), 1)` e `r f(fator_v(mv$erro_abs_mediano), 1)` vezes a prevista, Na triagem, de cada 10 candidaturas apontadas como competitivas, cerca de `r f(10 * mp$precisao, 0)` vencem para prefeito e `r f(10 * mv$precisao, 0)` para vereador; de cada 10 vencedoras, cerca de `r f(10 * mp$sensibilidade, 0)` estão na lista para prefeito e `r f(10 * mv$sensibilidade, 0)` para vereador.
+
+# Limitações: até onde o cliente pode ir {#sec-limitacoes}
+
+**Limitações dos dados:**
+
+-   **Variáveis que a base não tem:** gastos de campanha, pesquisas de intenção de voto, avaliação do governo local, apoio de lideranças e, para vereador, a força da lista em eleições anteriores. Esses fatores provavelmente explicam boa parte das diferenças de votação que os modelos não capturam;
+-   **Exclusões:** os resultados valem para municípios com disputa e para candidatos com patrimônio registrado. Ficaram de fora `r fi(fxp("candidato único"))` candidaturas únicas a prefeito e `r fi(fxv("sem registro na base de bens"))` candidatos a vereador sem registro de bens (`r pc(fxv("sem registro na base de bens") / fxv("vencedor", "restantes"))`), que se elegeram menos e incluem mais mulheres do que os mantidos (@sec-preparacao). Para vereador, os resultados descrevem melhor as candidaturas mais estruturadas;
+-   **Candidaturas com votação ínfima:** `r pc(gvx("Feminino"))` das candidatas a vereadora tiveram até `r lim_votos` votos. Parte delas pode ter sido registrada apenas para cumprir a cota mínima de 30% de cada gênero exigida por lei, sem campanha efetiva. Os dados não permitem confirmar, mas essas candidaturas ampliam a diferença média entre homens e mulheres;
+-   **Patrimônio autodeclarado:** é o valor informado pelo candidato, com erros de digitação conhecidos, e não necessariamente a sua riqueza real;
+-   **Categorias raras:** candidatos a prefeito pretos e de cor/raça amarela, indígena ou não informada são poucos, e as estimativas para esses grupos são imprecisas;
+-   **Uma eleição, um estado:** os dados cobrem Minas Gerais em 2024. Mudanças de regras, de contexto político ou de alianças podem alterar os padrões em 2028.
+
+**Limitações dos modelos:**
+
+-   **Associação, e não causa:** os dados são observacionais. Candidatos fortes atraem aliados, afastam concorrentes e tendem a buscar a reeleição, de modo que a coligação e a reeleição podem ser tanto causa quanto consequência da força do candidato. Para medir o efeito de uma decisão do partido, seria preciso acompanhar pré-candidaturas semelhantes antes da decisão;
+-   **Sistema proporcional:** a vitória de um vereador depende dos votos de toda a lista, que o modelo só capta pelo tamanho da lista. Por isso, o modelo de vereador aponta só pc(mv\$sensibilidade) das candidaturas vencedoras;
+-   **Respostas limitadas:** o modelo linear de prefeito pode prever fatias negativas, e seus intervalos ultrapassam 0% (@tbl-perfis);
+-   **Candidatos do mesmo município não são independentes:** eles disputam os mesmos votos e as mesmas vagas, e os intervalos de confiança tendem a ser um pouco mais estreitos do que deveriam;
+-   **Concorrentes e vagas andam juntos:** no modelo de vereador, os coeficientes dessas variáveis não podem ser lidos separadamente (Apêndice C);
+-   **Premissa de custo:** os limiares dependem da razão entre os custos dos erros, que é uma premissa a ser validada pelo cliente.
+
+**O que este relatório permite concluir:**
+
+-   Em 2024, em Minas Gerais, quem buscava a reeleição teve votação e chance de vitória muito maiores nos dois cargos;
+-   Para prefeito, candidaturas por coligação e em municípios com poucos concorrentes tiveram muito mais sucesso;
+-   Candidatas tiveram, em média, menos votos e menor chance que candidatos de perfil igual, com diferença bem maior para vereador;
+-   O patrimônio declarado tem associação positiva, mas pequena;
+-   O modelo de prefeito serve como triagem inicial; o de vereador, apenas como apoio.
+
+**O que este relatório não permite concluir:**
+
+-   Que formar uma coligação, lançar quem já ocupa o cargo, enriquecer o candidato ou reduzir o número de adversários **causa** a vitória;
+-   Por que as mulheres venceram menos: se pelo eleitorado, pelo apoio partidário, pelos recursos de campanha ou pelas candidaturas sem campanha efetiva;
+-   Quem vence uma disputa específica, sobretudo entre candidatos de perfil parecido;
+-   Que os mesmos padrões valem para outros estados ou para 2028 sem verificação.
+
+# Recomendações {#sec-recomendacoes}
+
+1.  **Valorizar quem já ocupa o cargo.** Buscar a reeleição foi a característica mais associada à vitória nos dois cargos (@tbl-or e @tbl-perfis). Como a associação não prova causa, a recomendação é dar prioridade, na alocação de recursos, aos mandatários com boa avaliação local, e não supor que qualquer mandatário vence.
+
+2.  **Para prefeito, priorizar alianças e disputas menos fragmentadas; para vereador, listas completas.** Coligações elegeram `r pc(ds("Prefeito", "Coligação"))` dos seus candidatos, contra `r pc(ds("Prefeito", "Partido isolado"))` dos partidos isolados (@fig-perfil), e passar de `r rp$n_concorrentes` para `r pref$perfis$n_concorrentes[pref$perfis$cenario == "Cinco candidatos no município"]` concorrentes reduz a probabilidade de vitória do prefeito de referência de `r pc(Pp("Perfil de referência"))` para `r pc(Pp("Cinco candidatos no município"))` (@tbl-perfis). Candidaturas isoladas devem ser tratadas como apostas de alto risco, e a recomendação é buscar alianças em torno de candidatos já competitivos, sem esperar que a aliança, sozinha, torne competitivo um candidato fraco. Para vereador, listas com mais candidatos tiveram mais sucesso (@tbl-or), o que reforça a importância de montar chapas completas e organizadas no município.
+
+3.  **Apoiar de fato as candidatas e não escolher pelo patrimônio.** Candidatas a vereadora com o mesmo perfil receberam, em média, `r pc(10^lv("generoFeminino"))` dos votos dos candidatos (@tbl-coef-lm). O partido deve verificar se elas recebem o mesmo apoio e os mesmos recursos que os candidatos, e evitar candidaturas registradas só para cumprir a cota. O patrimônio, por sua vez, tem associação pequena com o resultado e não deve ser critério de escolha.
+
+4.  **Usar os modelos como triagem, não como veredito.** O modelo de prefeito apontou `r pc(mp$sensibilidade)` das candidaturas vencedoras no teste, com precisão de `r pc(mp$precisao)`, e serve para organizar a lista inicial de pré-candidaturas a acompanhar. O de vereador apontou só `r pc(mv$sensibilidade)` das vencedoras e deve ser usado apenas como apoio à avaliação política local. Se o partido julgar diferente o custo dos erros, os limiares devem ser ajustados (@fig-custo).
+
+5.  **Coletar dados que hoje faltam.** Para que a próxima análise seja mais segura, o partido deveria registrar, para cada pré-candidatura: pesquisas de intenção de voto, gastos e arrecadação de campanha (disponíveis na prestação de contas do TSE), a votação da lista em eleições anteriores e as alianças negociadas, inclusive as que não se concretizaram. Esses fatores ajudam a explicar a parte das diferenças de votação que os modelos não capturam (@sec-linear).
+
+# Referências {.unnumbered}
+
+::: {#refs}
+:::
+
+```{=latex}
+\small
+```
+
+# Apêndice A – Dicionário das variáveis usadas {.unnumbered}
+
+A @tbl-dicionario descreve as variáveis das duas bases de modelagem, com a origem de cada uma nos arquivos do TSE.
+
+```{r}
+#| label: tbl-dicionario
+#| tbl-cap: "Dicionário das variáveis das bases de modelagem"
+tribble(
+  ~Variável, ~`Origem no TSE`, ~Tipo, ~Descrição,
+  "SQ_CANDIDATO", "Todos os arquivos", "Identificador", "Código único da candidatura; chave das junções",
+  "NM_UE", "consulta_cand", "Texto", "Município da candidatura",
+  "pct_votos", "votacao_candidato_munzona (QT_VOTOS_NOMINAIS_VALIDOS)", "Numérica", "100 × votos válidos do candidato no 1º turno ÷ votos válidos de todos os candidatos ao mesmo cargo no município",
+  "log10_pct", "Derivada (vereador)", "Numérica", "log10(100 × (votos + 1) ÷ votos do município); 0 = 1% dos votos; −1 = 0,1%",
+  "eleito", "consulta_cand (DS_SIT_TOT_TURNO)", "Categórica", "\"sim\" (evento, 2º nível do fator): prefeito ELEITO; vereador ELEITO POR QP ou POR MÉDIA",
+  "valor_declarado", "bem_candidato (VR_BEM_CANDIDATO); complementar (ST_DECLARAR_BENS)", "Numérica (R$)", "Soma dos bens; 0 se declarou não possuir bens; ausente se declarou possuir bens sem registro",
+  "log10_patrimonio", "Derivada", "Numérica", "log10(valor_declarado + 1); +1 unidade = patrimônio 10 vezes maior",
+  "reeleicao", "complementar (ST_REELEICAO)", "Categórica", "Não (ref.); sim",
+  "agremiacao", "consulta_cand (TP_AGREMIACAO)", "Categórica", "Prefeito: coligação (ref.), federação, partido isolado. Vereador: partido isolado (ref.), federação",
+  "n_concorrentes", "Derivada", "Contagem", "Candidatos ao mesmo cargo com votos válidos no município (k); concorrentes_100 = k ÷ 100",
+  "vagas", "Derivada (vereador)", "Contagem", "Vereadores eleitos no município (cadeiras da câmara)",
+  "tam_lista", "Derivada (vereador)", "Contagem", "Candidatos da mesma lista (partido isolado ou federação) no município",
+  "genero", "consulta_cand (DS_GENERO)", "Categórica", "Masculino (ref.); feminino",
+  "idade", "consulta_cand (DT_NASCIMENTO)", "Numérica (anos)", "Idade completa em 06/10/2024",
+  "escolaridade", "consulta_cand (DS_GRAU_INSTRUCAO)", "Categórica ordenada", "Superior completo (ref.); superior incompleto; médio completo; médio incompleto; fundamental ou menos (inclui \"lê e escreve\")",
+  "cor_raca", "consulta_cand (DS_COR_RACA)", "Categórica", "Branca (ref.); parda; preta; outras ou não informada (amarela, indígena, sem informação)"
+) |>
+  tabela(tamanho = 8, com_fonte = FALSE) |>
+  column_spec(1, width = "2.5cm", monospace = TRUE) |>
+  column_spec(2, width = "3.9cm") |>
+  column_spec(3, width = "2.1cm") |>
+  column_spec(4, width = "6.8cm")
+```
+
+# Apêndice B – Tratamentos de rotina {.unnumbered}
+
+Os tratamentos abaixo estão no script `R/01-preparar-dados.R` e não alteram as conclusões:
+
+-   **Leitura:** os arquivos do TSE são separados por ponto e vírgula e codificados em latin1; os valores dos bens usam vírgula decimal e foram convertidos para número;
+-   **Eleições suplementares:** foram mantidas apenas as eleições ordinárias;
+-   **Bens agregados por candidato:** cada linha do arquivo de bens é um bem, e os valores foram somados por `SQ_CANDIDATO`. Somas acima de R\$ 1 bilhão foram tratadas como erro de cadastro, como o patrimônio de R\$ `r bilhoes` bilhões de um candidato a vereador apontado na devolutiva do Check-in #2;
+-   **Votos por zona:** a votação vem por município e zona eleitoral e foi somada por candidato;
+-   **Votação nula na escala log:** para os vereadores, somou-se 1 voto antes do logaritmo, para manter os candidatos sem nenhum voto válido;
+-   **Lista:** para os vereadores, a lista é o partido isolado ou a federação, cujos votos somam para o quociente partidário;
+-   **Idade:** calculada a partir da data de nascimento, na data do 1º turno; idades acima de 120 ou abaixo de 18 anos foram tratadas como erro de cadastro (`r fxv("nascimento")` caso entre os vereadores);
+-   **Códigos especiais do TSE:** campos sem informação aparecem como "#NULO", "#NE" ou valores negativos. A situação "#NULO" identificou as candidaturas sem votos totalizados, e a cor/raça sem informação entrou na categoria "outras ou não informada";
+-   **Categorias raras agrupadas:** "lê e escreve" e ensino fundamental (completo ou incompleto) formam "fundamental ou menos"; amarela, indígena e sem informação formam "outras ou não informada";
+-   **Conferências:** o script verifica que não há candidatos duplicados nem valores ausentes nas bases finais, e os modelos usam todas as observações do treino.
+
+# Apêndice C – Diagnóstico completo dos modelos {.unnumbered}
+
+```{r}
+#| label: fig-diag
+#| fig-cap: !expr 'paste0("Diagnóstico dos modelos lineares finais (treino): resíduos, escala-locação, quantil-quantil normal e alavancagem contra resíduo studentizado; para vereador, amostra de ", fi(n_amostra), " dos ", fi(nrow(ver$treino)), " pontos, com curvas calculadas com todos")'
+#| fig-width: 6.6
+#| fig-height: 3.2
+fig_diag <- function(d, cargo, unid) {
+  set.seed(semente)
+  a <- if (nrow(d) > n_amostra) slice_sample(d, n = n_amostra) else d
+  pt <- list(alpha = 0.3, size = 0.4, colour = paleta[["azul_medio"]])
+  suav <- geom_smooth(data = d, se = FALSE, method = "gam", formula = y ~ s(x, bs = "cs"),
+                      colour = paleta[["azul_profundo"]], linewidth = 0.6)
+  tema <- theme(plot.title = element_text(size = 8), axis.title = element_text(size = 7),
+                axis.text = element_text(size = 6))
+  list(
+    ggplot(a, aes(.fitted, .resid)) +
+      geom_hline(yintercept = 0, colour = paleta[["cinza_azulado"]]) + do.call(geom_point, pt) + suav +
+      labs(title = paste(cargo, "· resíduos"), x = paste0("Ajustados (", unid, ")"), y = "Resíduos") + tema,
+    ggplot(a, aes(.fitted, sqrt(abs(.std.resid)))) + do.call(geom_point, pt) + suav +
+      labs(title = "Escala-locação", x = paste0("Ajustados (", unid, ")"), y = "√|res. padronizado|") + tema,
+    ggplot(a, aes(sample = .std.resid)) +
+      stat_qq(alpha = 0.3, size = 0.4, colour = paleta[["azul_medio"]]) +
+      stat_qq_line(colour = paleta[["azul_profundo"]]) +
+      labs(title = "Quantil-quantil normal", x = "Quantis teóricos", y = "Res. padronizados") + tema,
+    ggplot(a, aes(.hat, .rstudent)) +
+      geom_hline(yintercept = c(-3, 3), linetype = "dashed", colour = paleta[["cinza_azulado"]]) +
+      geom_point(aes(size = .cooksd), alpha = 0.35, colour = paleta[["azul_medio"]], show.legend = FALSE) +
+      scale_size_continuous(range = c(0.2, 2.5)) +
+      labs(title = "Alavancagem x res. stud.", x = "Alavancagem", y = "Res. studentizado") + tema)
+}
+wrap_plots(c(fig_diag(pref$diag_lm, "Prefeito", "%"), fig_diag(ver$diag_lm, "Vereador", "log10 %")), nrow = 2)
+```
+
+Na @fig-diag, linha de cima, a faixa diagonal na parte de baixo do primeiro gráfico do modelo de prefeito decorre do limite em 0%: um candidato com previsão baixa não pode ter resíduo muito negativo. O espalhamento é menor para previsões baixas, e o gráfico quantil-quantil mostra desvios leves nas caudas. Há `r pref$resumo_diag$n_rstud_3` resíduos studentizados (resíduos divididos pelo seu erro-padrão) acima de 3 em módulo, vitórias muito acima do previsto sem indício de erro de registro, que foram mantidas. No modelo de vereador (linha de baixo), os resíduos ficam centrados em zero na faixa em que está a maioria dos candidatos; nas pontas, com poucos candidatos, a curva se afasta um pouco do zero, e o espalhamento é maior para previsões baixas. A cauda inferior é mais pesada que a da normal: há `r fi(ver$resumo_diag$n_rstud_3)` resíduos studentizados acima de 3 em módulo, contra cerca de `r fi(round(ver$resumo_diag$esperado_rstud_3))` esperados, e `r fi(ver$resumo_diag$rstud_3_neg)` deles são negativos, de candidatos com votação quase nula. O tamanho dos pontos do último gráfico é proporcional à distância de Cook, cujo máximo é `r f(pref$resumo_diag$max_cook, 3)` para prefeito e `r f(ver$resumo_diag$max_cook, 3)` para vereador, muito abaixo de 1. A @tbl-resid-k mostra a razão do termo de concorrentes: no modelo ampliado, os resíduos médios variavam com o número de candidatos, e no modelo final ficaram próximos de zero.
+
+```{r}
+#| label: tbl-resid-k
+#| tbl-cap: "Resíduo médio por número de candidatos no município: modelo ampliado e modelo final (treino)"
+bind_rows(pref$tab_resid_k |> mutate(k = as.character(k), d = 1),
+          ver$tab_resid_k |> mutate(k = as.character(k), d = 2)) |>
+  transmute(k, fi(n), ifelse(d == 1, f(ampliado, 2), f(ampliado, 3)),
+            ifelse(d == 1, f(final, 2), f(final, 3))) |>
+  tabela(col.names = c("Candidatos no município", "Candidatos no treino", "Ampliado", "Final"),
+         align = c("c", "r", "r", "r"), tamanho = 8.5,
+         grupos = c("Prefeito (p.p.)" = nrow(pref$tab_resid_k), "Vereador (log10)" = nrow(ver$tab_resid_k)))
+```
+
+```{r}
+#| label: tbl-vif
+#| tbl-cap: "Fator de inflação da variância (VIF) dos preditores dos modelos finais"
+list(pref$vif_lm |> rename(pl = VIF), pref$vif_glm |> rename(pg = VIF),
+     ver$vif_lm |> rename(vl = VIF), ver$vif_glm |> rename(vg = VIF)) |>
+  reduce(full_join, by = "Term") |>
+  mutate(across(-Term, \(x) ifelse(is.na(x), "—", f(x, 2)))) |>
+  transmute(rotulo(Term), pl, pg, vl, vg) |>
+  tabela(col.names = c("Preditor", "Linear", "Logístico", "Linear", "Logístico"),
+         align = c("l", "r", "r", "r", "r"), tamanho = 8.5) |>
+  add_header_above(c(" " = 1, "Prefeito" = 2, "Vereador" = 2), bold = TRUE, color = "azulprofundo")
+```
+
+O fator de inflação da variância (VIF) mede quanto a incerteza de um coeficiente aumenta porque o preditor anda junto com os demais; valores perto de 1 indicam que não há esse problema. Na @tbl-vif, os valores ficam perto de 1, exceto para os termos de concorrentes e vagas. Para prefeito, k e 100/k são funções do mesmo número e por isso são lidos juntos. Para vereador, o número de candidatos e o de vagas crescem juntos com o tamanho do município, e seus coeficientes não devem ser lidos isoladamente; as previsões, como as da @tbl-perfis, não são afetadas. A @tbl-influentes lista as observações de maior distância de Cook, a @tbl-premissa mostra como os limiares mudam com a premissa de custo do cliente, e a @fig-roc mostra que as curvas ROC da validação cruzada e do teste quase coincidem nos dois cargos, outro sinal de que os modelos não decoraram o treino.
+
+```{r}
+#| label: tbl-influentes
+#| tbl-pos: H
+#| tbl-cap: "Três observações mais influentes em cada modelo linear final (treino)"
+nome_mun <- \(x) str_replace_all(str_to_title(x), "\\b(D[aeo]s?|E)\\b", \(y) str_to_lower(y))
+bind_rows(
+  pref$top_influentes |> mutate(prevista = .fitted),
+  ver$top_influentes |> mutate(prevista = 10^.fitted)
+) |>
+  transmute(nome_mun(NM_UE), as.character(agremiacao), fi(n_concorrentes), f(pct_votos, 3),
+            f(prevista, 3), f(.rstudent, 2), f(.cooksd, 3)) |>
+  tabela(col.names = c("Município", "Agremiação", "k", "Votos (%)", "Previsto (%)", "Res. stud.", "Cook"),
+         align = c("l", "l", "r", "r", "r", "r", "r"), tamanho = 8.5,
+         grupos = c("Prefeito" = nrow(pref$top_influentes), "Vereador" = nrow(ver$top_influentes)))
+```
+
+```{r}
+#| label: tbl-premissa
+#| tbl-pos: H
+#| tbl-cap: "Limiar de menor custo conforme a razão entre o custo de um falso negativo e o de um falso positivo (validação cruzada no treino)"
+full_join(pref$tab_limiar_premissa, ver$tab_limiar_premissa, by = "razao", suffix = c("_p", "_v")) |>
+  transmute(f(razao, 1), f(limiar_p, 2), pc(sensibilidade_p), pc(especificidade_p),
+            f(limiar_v, 2), pc(sensibilidade_v), pc(especificidade_v)) |>
+  tabela(col.names = c("Custo FN ÷ FP", "Limiar", "Sensib.", "Especif.", "Limiar", "Sensib.", "Especif."),
+         align = rep("r", 7), tamanho = 8.5) |>
+  add_header_above(c(" " = 1, "Prefeito" = 3, "Vereador" = 3), bold = TRUE, color = "azulprofundo")
+```
+
+```{r}
+#| label: fig-roc
+#| fig-pos: H
+#| fig-cap: !expr 'paste0("Curvas ROC dos modelos logísticos na validação cruzada e no teste (AUC de teste: ", f(mp$auc, 2), " para prefeito e ", f(mv$auc, 2), " para vereador); o ponto marca o limiar escolhido, no teste")'
+#| fig-width: 5.6
+#| fig-height: 2.7
+roc <- bind_rows(
+  pref$roc_cv |> mutate(cargo = "Prefeito", conjunto = "Validação cruzada (treino)"),
+  pref$roc_teste |> mutate(cargo = "Prefeito", conjunto = "Teste"),
+  ver$roc_cv |> mutate(cargo = "Vereador", conjunto = "Validação cruzada (treino)"),
+  ver$roc_teste |> mutate(cargo = "Vereador", conjunto = "Teste"))
+pontos <- tibble(cargo = c("Prefeito", "Vereador"),
+                 fpr = 1 - c(mp$especificidade, mv$especificidade),
+                 tpr = c(mp$sensibilidade, mv$sensibilidade))
+ggplot(roc, aes(fpr, tpr, colour = conjunto, linetype = conjunto)) +
+  geom_abline(linetype = "dotted", colour = paleta[["cinza_azulado"]]) +
+  geom_path(linewidth = 0.7) +
+  geom_point(data = pontos, inherit.aes = FALSE, aes(fpr, tpr), size = 2.2, colour = paleta[["azul_profundo"]]) +
+  facet_wrap(~ cargo) +
+  scale_colour_manual(values = c(paleta[["azul_profundo"]], paleta[["cinza_azulado"]])) +
+  scale_linetype_manual(values = c("solid", "dashed")) +
+  scale_x_continuous(labels = \(x) f(x, 1)) + scale_y_continuous(labels = \(x) f(x, 1)) +
+  coord_equal() +
+  labs(x = "1 − especificidade", y = "Sensibilidade", colour = NULL, linetype = NULL) +
+  theme(legend.position = "bottom", panel.spacing.x = unit(1.5, "lines"))
+```
+
+# Apêndice D – Registro de correções {.unnumbered}
+
+A @tbl-correcoes lista o que foi apontado nas devolutivas e nas orientações gerais dos check-ins anteriores, os problemas encontrados pelo próprio grupo e onde cada correção está neste relatório. O trabalho do Check-in #3 foi enviado pelo grupo depois do prazo, e por isso a sua devolutiva específica não estava disponível na data desta entrega. Para esse check-in, a tabela usa as orientações gerais que o professor divulgou à turma junto com as do Check-in #4, e os problemas que o próprio grupo identificou ao revisar o trabalho.
+
+```{r}
+#| label: tbl-correcoes
+#| tbl-pos: H
+#| tbl-cap: "Pontos apontados ao longo do trabalho e onde foram tratados"
+tribble(
+  ~origem, ~ponto, ~feito, ~onde,
+  "Devolutiva do Check-in #1", "Sem pedidos de correção; destaque para a compreensão da estrutura relacional (candidatos, bens, votação)", "Estrutura mantida: arquivos combinados por SQ_CANDIDATO", "Seção 2; Apêndice B",
+  "Devolutiva do Check-in #2", paste0("Patrimônio de R$ ", bilhoes, " bilhões (vereador)"), "Somas acima de R$ 1 bilhão tratadas como erro de cadastro", "Apêndice B",
+  "Devolutiva do Check-in #2", "Separar quem não tem bens de quem não tem registro de bens", "ST_DECLARAR_BENS: zero para quem declarou não ter bens; excluído quem declarou ter bens sem registro", "Seção 3",
+  "Devolutiva do Check-in #2", "Comparar municípios de tamanhos diferentes", "Resposta numérica passou a ser a fatia dos votos válidos do município", "Seções 2 e 3",
+  "Devolutiva do Check-in #2", "Não usar \"significativa\" sem teste", "O termo não é usado; diferenças vêm com intervalos de confiança", "Todo o relatório",
+  "Devolutiva do Check-in #2", "Barras horizontais, sem cores desnecessárias e sem capturas de tela", "Barras horizontais em cor única; nenhuma captura de tela", "Seção 4",
+  "Devolutiva do Check-in #2", "Descrição errada do filtro de zeros nos gráficos em log", "Patrimônio em log10(x + 1) e votos de vereador em log10 com +1 voto, que mantêm os zeros", "Seção 2; Apêndices A e B",
+  "Devolutiva do Check-in #2", "Resposta binária dos vereadores", "Eleito por quociente partidário ou por média; modelos logísticos para os vereadores", "Seções 3 e 5",
+  "Orientações sobre o Check-in #3", "Limiar escolhido olhando o teste", "Limiar escolhido pelo custo dos erros, na validação cruzada do treino", "Seção 5.4",
+  "Orientações sobre o Check-in #3", "Texto escrito para o professor", "Relatório escrito para o cliente, com sumário executivo sem jargão", "Todo o relatório",
+  "Orientações sobre o Check-in #4", "Números que não batiam com os gráficos", "Todo número do texto vem de código em linha; tabelas e figuras são geradas na renderização", "Todo o relatório",
+  "Orientações sobre o Check-in #4", "Categorias fora de ordem", "Fatores com ordem definida; faixas de patrimônio em ordem crescente", "Seção 4; Apêndice A",
+  "Orientações sobre o Check-in #4", "Linguagem causal", "Resultados descritos como associação; a Seção 6 diz o que seria preciso para medir efeito", "Seções 5 e 6",
+  "Orientações sobre o Check-in #4", "Métricas com o evento trocado", "Evento = eleito (segundo nível); event_level = \"second\" em todas as métricas", "Seção 5.4",
+  "Identificado pelo grupo", paste0("Votos dos dois turnos somados (", mun2t_txt, ")"), "Votos e características tomados do 1º turno", "Seção 3",
+  "Identificado pelo grupo", "Votos anulados contados como votos do candidato", "Uso dos votos válidos e exclusão das candidaturas com todos os votos anulados", "Seção 3",
+  "Identificado pelo grupo", "No Check-in #3, os modelos lineares foram comparados pelo RMSE de teste", "Escolha por validação cruzada no treino; teste usado uma única vez, para os dois cargos", "Seções 5.3 e 5.4",
+  "Identificado pelo grupo", "Candidatura à reeleição disponível na base, mas não usada nos modelos de prefeito", "Testada na validação cruzada; reduziu o erro e foi mantida", "Seções 5.1 a 5.3",
+  "Identificado pelo grupo", paste0("Vereadores sem registro de bens: ", pc(fxv("sem registro na base de bens") / fxv("vencedor", "restantes")), " da base excluídos"), "Perfil dos excluídos comparado ao dos mantidos e discutido como limitação", "Seções 3 e 6"
+) |>
+  tabela(col.names = c("Origem", "Ponto apontado", "O que foi feito", "Onde"), tamanho = 7.5, com_fonte = FALSE) |>
+  column_spec(1, width = "2.5cm") |>
+  column_spec(2, width = "4.4cm") |>
+  column_spec(3, width = "6.1cm") |>
+  column_spec(4, width = "2.2cm")
+```
+
+# Apêndice E – Ficha técnica de reprodutibilidade {.unnumbered}
+
+**Como refazer o relatório do zero.** (1) Abrir `checkin4-grupo-03.Rproj` no RStudio, com a restauração do `.RData` desligada (o projeto já vem configurado assim); (2) instalar os pacotes listados na @tbl-sessao, se faltar algum; (3) abrir `relatorio.qmd` e clicar em **Render**. Para refazer também as bases processadas, basta apagar `dados/processados/bases_modelagem.rds`: o relatório executa `R/01-preparar-dados.R` a partir dos arquivos de `dados/brutos/`. Se essa pasta estiver vazia, `R/00-baixar-dados.R` baixa os arquivos do portal do TSE. Toda a modelagem está em `R/02-modelagem.R`, chamado pelo relatório com `source( )`: a mesma função é aplicada aos dois cargos. A divisão em treino e teste e as dobras da validação cruzada usam `set.seed(`r semente`)`. O relatório foi feito em R e Quarto, com os pacotes rsample e yardstick e as práticas de @wickham2023. Os pacotes marginaleffects e probably e a função `roc_curve( )` do yardstick não foram usados, porque dependem do pacote data.table, que o Smart App Control do Windows 11 bloqueou no computador do grupo; a curva ROC foi calculada por uma função própria em `R/02-modelagem.R`.
+
+```{r}
+#| label: tbl-sessao
+#| tbl-pos: H
+#| tbl-cap: "Ambiente em que o relatório foi renderizado (gerado por sessionInfo( ))"
+si <- sessionInfo()
+pacotes <- c("tidyverse", "dplyr", "ggplot2", "broom", "rsample", "yardstick", "performance",
+             "patchwork", "ragg", "knitr", "kableExtra", "rmarkdown")
+bind_rows(
+  tibble(item = c("R", "Sistema", "Plataforma"),
+         versao = c(si$R.version$version.string, si$running, si$platform)),
+  tibble(item = "Pacotes",
+         versao = paste(map_chr(pacotes, \(p) paste(p, if (nzchar(system.file(package = p))) as.character(packageVersion(p)) else "não instalado")),
+                        collapse = "; "))
+) |>
+  tabela(col.names = c("Componente", "Versão"), com_fonte = FALSE, tamanho = 8.5) |>
+  column_spec(1, width = "2.5cm") |>
+  column_spec(2, width = "12.5cm")
+```
+
+# Apêndice F – Quem fez o quê {.unnumbered}
+
+A @tbl-quem resume a contribuição de cada integrante, conforme as atas das reuniões do grupo.
+
+```{r}
+#| label: tbl-quem
+#| tbl-pos: H
+#| tbl-cap: "Contribuição de cada integrante ao longo do trabalho"
+# Check-ins #1 a #3: conforme as atas das reuniões 01 a 06.
+ci4 <- "Decisões de análise tomadas em conjunto com o grupo; revisão do documento final"
+tribble(
+  ~Integrante, ~`Check-ins #1 a #3`, ~`Relatório final (Check-in #4)`,
+  "Alexandre Costa Silva", "Dicionário das variáveis (#1); três descobertas sobre os dados (#2); regressão logística, correções do Check-in #2 e esqueleto em Quarto (#3)", ci4,
+  "Aroldo Carrara Barbosa", "Dicionário das variáveis (#1); relações entre as variáveis (#2); regressão linear múltipla (#3)", ci4,
+  "Pedro Henrique Silva Xavier", "Dicionário das variáveis (#1); seleção e análise descritiva das variáveis (#2); regressão logística, correções do Check-in #2 e esqueleto em Quarto (#3)", ci4,
+  "Sâmara Roberta Lacerda Pacheco", "Registro e sistematização do relatório (#1); gráficos das distribuições (#2); regressão linear múltipla, formatação final e geração do PDF (#3)", paste0(ci4, "; organização dos documentos finais para envio"),
+  "Todos", "Contexto e cobertura da base (#1); problemas e aprendizados (#2); limitações e conclusões (#3); revisão cruzada das seções", "Escolha do cliente e do escopo (prefeitos e vereadores), das premissas de custo e das recomendações"
+) |>
+  tabela(tamanho = 8.5, com_fonte = FALSE) |>
+  column_spec(1, width = "3.2cm") |>
+  column_spec(2, width = "7.6cm") |>
+  column_spec(3, width = "4.4cm")
+```
+
+Todas as decisões de análise foram tomadas coletivamente pelo grupo, e todos os integrantes revisaram o documento final. O grupo usou o assistente de inteligência artificial Claude (Anthropic) como apoio na revisão do código em R, na reorganização dos scripts e na revisão do texto. A interpretação dos resultados e a revisão final foram feitas pelo grupo.

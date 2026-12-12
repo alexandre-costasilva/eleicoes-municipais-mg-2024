@@ -1,0 +1,21 @@
+# Dados brutos do TSE: arquivos grandes e com dados pessoais (CPF, e-mail,
+# título de eleitor). Baixe com R/00-baixar-dados.R.
+dados/brutos/*
+!dados/brutos/.gitkeep
+
+# RStudio / R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto / LaTeX (arquivos intermediários)
+relatorio_files/
+*.tex
+*.log
+*.aux
+.quarto/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
