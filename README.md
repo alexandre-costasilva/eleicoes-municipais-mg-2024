@@ -1,6 +1,6 @@
-# Que perfil de candidatura vence a eleição municipal em Minas Gerais?
+# Modelagem preditiva do sucesso eleitoral: regressão linear e logística nas eleições municipais de MG (2024)
 
-Análise das eleições municipais de 2024 em Minas Gerais (prefeitos e vereadores) com dados públicos do TSE, escrita como um relatório de consultoria para um partido que planeja a eleição de 2028.
+Que perfil de candidatura vence a eleição municipal em Minas Gerais? Análise das eleições municipais de 2024 em Minas Gerais (prefeitos e vereadores) com dados públicos do TSE, escrita como um relatório de consultoria para um partido que planeja a eleição de 2028.
 
 Trabalho final da disciplina **Introdução à Ciência de Dados**, do curso de Ciência de Dados e Estatística do IME/UFU (2026/2), orientado pelo Prof. Dr. Matheus Bartolo Guerrero.
 
